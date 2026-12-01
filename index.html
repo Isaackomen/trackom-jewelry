@@ -1,69 +1,219 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Discover everyday elegance at Trackom Jewelry. Shop necklaces, earrings, bracelets, rings and curated jewellery sets." />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover beautiful, affordable jewellery at Trackom Jewelry.">
 <title>Trackom Jewelry | Everyday Elegance</title>
-<style>
-:root{--ink:#252522;--muted:#77766f;--paper:#fbfaf7;--cream:#f1eee7;--line:#e7e3db;--gold:#a9854c;--white:#fff;--shadow:0 16px 40px rgba(35,31,24,.08)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}.announcement{background:#292923;color:#fff;text-align:center;padding:10px 16px;font-size:11px;letter-spacing:.15em;text-transform:uppercase}.header{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{max-width:1240px;margin:auto;min-height:82px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:.04em;text-decoration:none;color:var(--ink);white-space:nowrap}.logo span{color:var(--gold)}.navlinks{display:flex;gap:28px;align-items:center}.navlinks a,.nav-actions button{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;background:none;border:0}.navlinks a:hover,.nav-actions button:hover{color:var(--gold)}.nav-actions{display:flex;gap:18px;align-items:center}.cart-count{display:inline-grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;width:21px;height:21px;font-size:10px;margin-left:5px}.menu-toggle{display:none;background:none;border:0;font-size:22px}.hero{max-width:1240px;margin:28px auto 0;padding:0 28px}.hero-inner{min-height:510px;display:grid;grid-template-columns:1fr 1fr;background:var(--cream);overflow:hidden}.hero-copy{padding:70px 9%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}.hero h1{font:normal clamp(42px,5vw,66px)/1.06 Georgia,serif;margin:20px 0 18px;max-width:480px}.hero p{color:var(--muted);font-size:14px;line-height:1.8;max-width:390px;margin:0 0 28px}.button{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;text-decoration:none;border:1px solid var(--ink);padding:15px 25px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;transition:.2s}.button:hover{background:transparent;color:var(--ink)}.hero-image{min-height:510px;background:#e4ded3 url('https://images.unsplash.com/photo-1611652022419-a9419f0a9f4e?auto=format&fit=crop&w=1200&q=85') center/cover no-repeat}.trust{max-width:1184px;margin:0 auto;padding:27px 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px;border-bottom:1px solid var(--line)}.trust div{text-align:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.trust strong{display:block;color:var(--ink);font-size:11px;margin-bottom:6px}.section{max-width:1240px;margin:0 auto;padding:78px 28px}.section-head{text-align:center;margin-bottom:34px}.section-head h2{font:normal 38px Georgia,serif;margin:10px 0}.section-head p{color:var(--muted);font-size:13px}.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.category{position:relative;min-height:210px;overflow:hidden;background:var(--cream);text-decoration:none;color:#fff}.category img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .5s}.category:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.5))}.category:hover img{transform:scale(1.06)}.category span{position:absolute;z-index:1;bottom:17px;left:17px;font:22px Georgia,serif}.shop-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;padding:9px 13px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.filter.active,.filter:hover{background:var(--ink);color:#fff;border-color:var(--ink)}.search{border:1px solid var(--line);background:#fff;padding:10px 13px;width:210px;font-size:12px;outline:none}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 18px}.product{min-width:0}.product-photo{position:relative;aspect-ratio: .86;background:var(--cream);overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .45s}.product:hover .product-photo img{transform:scale(1.04)}.tag{position:absolute;top:12px;left:12px;background:#fff;padding:7px 9px;font-size:9px;letter-spacing:.1em;text-transform:uppercase}.quick-add{position:absolute;bottom:12px;left:12px;right:12px;border:0;background:rgba(255,255,255,.94);padding:12px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:.2s}.product:hover .quick-add{opacity:1;transform:translateY(0)}.product-info{padding:13px 2px}.product-info h3{font:18px Georgia,serif;margin:0 0 7px}.product-info p{font-size:12px;color:var(--muted);margin:0}.price{font-weight:600;color:var(--ink)!important;margin-top:9px!important}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}.story{background:#efede7}.story-inner{max-width:1184px;margin:auto;padding:68px 28px;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.story-image{height:360px;background:url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=85') center/cover}.story-copy h2{font:normal 40px/1.15 Georgia,serif;margin:14px 0}.story-copy p{color:var(--muted);font-size:13px;line-height:1.9;max-width:470px}.newsletter{max-width:700px;margin:auto;text-align:center;padding:75px 28px}.newsletter h2{font:normal 34px Georgia,serif;margin:12px}.newsletter p{font-size:13px;color:var(--muted)}.newsletter form{display:flex;max-width:450px;margin:25px auto 0}.newsletter input{flex:1;min-width:0;border:1px solid var(--line);padding:14px;background:#fff}.newsletter button{border:0;background:var(--ink);color:#fff;padding:0 18px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.footer{background:#292923;color:#fff;padding:48px 28px 22px}.footer-inner{max-width:1184px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}.footer .logo{color:#fff}.footer p,.footer a{font-size:12px;line-height:1.9;color:#c8c5bd}.footer a{display:block;text-decoration:none}.footer h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase}.copyright{max-width:1184px;margin:30px auto 0;padding-top:18px;border-top:1px solid #494941;color:#aaa;font-size:10px}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;opacity:0;pointer-events:none;transition:.2s}.overlay.open{opacity:1;pointer-events:auto}.cart-panel{position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:var(--paper);z-index:41;transform:translateX(100%);transition:.25s;padding:25px;display:flex;flex-direction:column}.cart-panel.open{transform:translateX(0)}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.cart-head h2{font:26px Georgia,serif;margin:0}.close{background:none;border:0;font-size:24px}.cart-items{flex:1;overflow:auto;padding:15px 0}.cart-row{display:grid;grid-template-columns:70px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.cart-row img{width:70px;height:78px;object-fit:cover}.cart-row strong{font:16px Georgia,serif}.cart-row small{display:block;color:var(--muted);margin-top:5px}.remove{background:none;border:0;color:#9b5148;font-size:11px}.cart-bottom{border-top:1px solid var(--line);padding-top:18px}.cart-total{display:flex;justify-content:space-between;margin-bottom:15px;font-weight:600}.cart-bottom .button{width:100%}.notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;font-size:12px;opacity:0;transition:.2s;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:900px){.navlinks{gap:14px}.navlinks a{font-size:10px}.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(3,1fr)}.hero-inner{min-height:420px}.hero-image{min-height:420px}.hero-copy{padding:45px 8%}}
-@media(max-width:650px){.nav{min-height:68px;padding:0 17px}.logo{font-size:23px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:18px 22px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.nav-actions{gap:12px}.nav-actions button{font-size:10px}.nav-actions .account{display:none}.hero{padding:0;margin-top:12px}.hero-inner{grid-template-columns:1fr}.hero-copy{padding:48px 27px}.hero-image{min-height:290px;grid-row:1}.trust{padding:20px 12px;gap:8px}.trust div{font-size:8px}.trust strong{font-size:9px}.section{padding:55px 17px}.section-head h2{font-size:32px}.categories{grid-template-columns:repeat(2,1fr)}.category{min-height:175px}.category:last-child{display:none}.shop-toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.products{gap:22px 12px}.product-info h3{font-size:16px}.quick-add{opacity:1;transform:none;font-size:9px;padding:10px}.story-inner{grid-template-columns:1fr;padding:48px 20px;gap:25px}.story-image{height:270px}.story-copy h2{font-size:34px}.footer-inner{grid-template-columns:1fr 1fr}.footer-inner>div:first-child{grid-column:1/-1}.newsletter{padding:55px 20px}.newsletter h2{font-size:29px}}
-</style><link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<div class="announcement">A little something beautiful, delivered to you · Shop the collection</div>
-<header class="header"><nav class="nav">
+
+<div class="announcement">
+A little something beautiful, delivered to you · Shop the collection
+</div>
+
+<header class="header">
+<nav class="nav">
+
 <a class="logo" href="#home">TRACKOM <span>JEWELRY</span></a>
+
 <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-<div class="navlinks" id="navLinks"><a href="#home">Home</a><a href="#shop">Shop all</a><a href="#categories">Collections</a><a href="#story">Our story</a><a href="#contact">Contact</a></div>
-<div class="nav-actions"><button class="account" onclick="showToast('Customer accounts will be added in a later version.')">Account</button><button id="openCart">Bag <span class="cart-count" id="cartCount">0</span></button></div>
-</nav></header>
+
+<div class="navlinks" id="navLinks">
+<a href="#home">Home</a>
+<a href="#shop">Shop all</a>
+<a href="#categories">Collections</a>
+<a href="#story">Our story</a>
+<a href="#contact">Contact</a>
+</div>
+
+<div class="nav-actions">
+<button class="account" onclick="showToast('Customer accounts will be added in a later version.')">Account</button>
+<button id="openCart">Bag <span class="cart-count" id="cartCount">0</span></button>
+</div>
+
+</nav>
+</header>
+
 <main id="home">
-<section class="hero"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow">The Trackom collection</div><h1>Little details.<br>Lasting impressions.</h1><p>Jewellery to make every day feel a little more special. Discover carefully selected pieces for your own style and every occasion.</p><a class="button" href="#shop">Explore the collection&nbsp; →</a></div><div class="hero-image" role="img" aria-label="Elegant jewellery collection"></div></div></section>
-<div class="trust"><div><strong>Curated collections</strong>Pieces selected with care</div><div><strong>Kenya-wide delivery</strong>Delivery options at checkout</div><div><strong>Here to help</strong>Personal customer support</div></div>
-<section class="section" id="categories"><div class="section-head"><div class="eyebrow">Find your favourite</div><h2>Shop by category</h2><p>Beautiful finishing touches, whatever your style.</p></div><div class="categories">
-<a class="category" href="#shop" data-category-link="Necklaces"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Necklaces"><span>Necklaces</span></a>
-<a class="category" href="#shop" data-category-link="Earrings"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" alt="Earrings"><span>Earrings</span></a>
-<a class="category" href="#shop" data-category-link="Bracelets"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" alt="Bracelets"><span>Bracelets</span></a>
-<a class="category" href="#shop" data-category-link="Rings"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" alt="Rings"><span>Rings</span></a>
-<a class="category" href="#shop" data-category-link="Sets"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=600&q=80" alt="Jewellery sets"><span>Jewellery sets</span></a>
-</div></section>
-<section class="section" id="shop" style="padding-top:25px"><div class="section-head"><div class="eyebrow">Made to be worn</div><h2>Explore our pieces</h2><p>A first look at the Trackom edit. Product examples can be replaced with your actual stock.</p></div>
-<div class="shop-toolbar"><div class="filters" id="filters"><button class="filter active" data-filter="All">All pieces</button><button class="filter" data-filter="Necklaces">Necklaces</button><button class="filter" data-filter="Earrings">Earrings</button><button class="filter" data-filter="Bracelets">Bracelets</button><button class="filter" data-filter="Rings">Rings</button><button class="filter" data-filter="Sets">Sets</button></div><input class="search" id="search" type="search" placeholder="Search jewellery..." aria-label="Search jewellery"></div>
-<div class="products" id="products"></div></section>
-<section class="story" id="story"><div class="story-inner"><div class="story-image" role="img" aria-label="Jewellery detail"></div><div class="story-copy"><div class="eyebrow">A little about us</div><h2>Everyday elegance, thoughtfully chosen.</h2><p>Trackom Jewelry brings together a mix of beautiful pieces selected to complement your personal style. From simple everyday favourites to statement accessories, find the details that feel like you.</p><p>We believe great style is personal. That's why our collection is made to give you options, inspiration and a little extra confidence.</p><a class="button" href="#shop">Discover Trackom</a></div></div></section>
-<section class="newsletter" id="contact"><div class="eyebrow">Stay in the loop</div><h2>A little note from Trackom</h2><p>Get updates on new arrivals, restocks and special offers.</p><form id="newsletterForm"><input type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit">Sign me up</button></form></section>
+
+<section class="hero">
+<div class="hero-inner">
+
+<div class="hero-copy">
+<div class="eyebrow">The Trackom collection</div>
+<h1>Little details.<br>Lasting impressions.</h1>
+<p>Jewellery to make every day feel a little more special. Discover carefully selected pieces for your own style and every occasion.</p>
+<a class="button" href="#shop">Explore the collection&nbsp; →</a>
+</div>
+
+<div class="hero-image" role="img" aria-label="Elegant jewellery collection"></div>
+
+</div>
+</section>
+
+<div class="trust">
+<div><strong>Curated collections</strong>Pieces selected with care</div>
+<div><strong>Kenya-wide delivery</strong>Delivery options at checkout</div>
+<div><strong>Here to help</strong>Personal customer support</div>
+</div>
+
+<section class="section" id="categories">
+
+<div class="section-head">
+<div class="eyebrow">Find your favourite</div>
+<h2>Shop by category</h2>
+<p>Beautiful finishing touches, whatever your style.</p>
+</div>
+
+<div class="categories">
+
+<a class="category" href="#shop" data-category-link="Necklaces">
+<img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Necklaces">
+<span>Necklaces</span>
+</a>
+
+<a class="category" href="#shop" data-category-link="Earrings">
+<img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" alt="Earrings">
+<span>Earrings</span>
+</a>
+
+<a class="category" href="#shop" data-category-link="Bracelets">
+<img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" alt="Bracelets">
+<span>Bracelets</span>
+</a>
+
+<a class="category" href="#shop" data-category-link="Rings">
+<img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" alt="Rings">
+<span>Rings</span>
+</a>
+
+<a class="category" href="#shop" data-category-link="Sets">
+<img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=600&q=80" alt="Jewellery sets">
+<span>Jewellery sets</span>
+</a>
+
+</div>
+</section>
+
+<section class="section" id="shop" style="padding-top:25px">
+
+<div class="section-head">
+<div class="eyebrow">Made to be worn</div>
+<h2>Explore our pieces</h2>
+<p>A first look at the Trackom edit. Product examples can be replaced with your actual stock.</p>
+</div>
+
+<div class="shop-toolbar">
+<div class="filters" id="filters">
+<button class="filter active" data-filter="All">All pieces</button>
+<button class="filter" data-filter="Necklaces">Necklaces</button>
+<button class="filter" data-filter="Earrings">Earrings</button>
+<button class="filter" data-filter="Bracelets">Bracelets</button>
+<button class="filter" data-filter="Rings">Rings</button>
+<button class="filter" data-filter="Sets">Sets</button>
+</div>
+
+<input class="search" id="search" type="search" placeholder="Search jewellery..." aria-label="Search jewellery">
+</div>
+
+<div class="products" id="products"></div>
+
+</section>
+
+<section class="story" id="story">
+<div class="story-inner">
+
+<div class="story-image" role="img" aria-label="Jewellery detail"></div>
+
+<div class="story-copy">
+<div class="eyebrow">A little about us</div>
+<h2>Everyday elegance, thoughtfully chosen.</h2>
+<p>Trackom Jewelry brings together a mix of beautiful pieces selected to complement your personal style. From simple everyday favourites to statement accessories, find the details that feel like you.</p>
+<p>We believe great style is personal. That's why our collection is made to give you options, inspiration and a little extra confidence.</p>
+<a class="button" href="#shop">Discover Trackom</a>
+</div>
+
+</div>
+</section>
+
+<section class="newsletter" id="contact">
+<div class="eyebrow">Stay in the loop</div>
+<h2>A little note from Trackom</h2>
+<p>Get updates on new arrivals, restocks and special offers.</p>
+
+<form id="newsletterForm">
+<input type="email" required placeholder="Your email address" aria-label="Email address">
+<button type="submit">Sign me up</button>
+</form>
+</section>
+
 </main>
-<footer class="footer"><div class="footer-inner"><div><a class="logo" href="#home">TRACKOM <span>JEWELRY</span></a><p>Everyday elegance. Thoughtfully selected jewellery for every version of you.</p></div><div><h4>Explore</h4><a href="#shop">Shop all</a><a href="#categories">Collections</a><a href="#story">Our story</a></div><div><h4>Customer care</h4><a href="#contact">Contact us</a><a href="#contact">Delivery information</a><a href="#contact">Returns & exchanges</a></div></div><div class="copyright">© <span id="year"></span> Trackom Jewelry. All rights reserved. Product images and prices shown are demonstration content.</div></footer>
-<div class="overlay" id="overlay"></div><aside class="cart-panel" id="cartPanel" aria-label="Shopping bag"><div class="cart-head"><h2>Your bag</h2><button class="close" id="closeCart" aria-label="Close cart">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="cart-total"><span>Subtotal</span><span id="cartTotal">KSh 0</span></div><button class="button" id="checkout">Continue to order</button><div class="notice">This is a demonstration storefront. Checkout and M-Pesa payments are not connected yet. We'll connect your preferred ordering method once your business details are ready.</div></div></aside><div class="toast" id="toast"></div>
-<script>
-const products=[
-{id:1,name:'Golden Hour Necklace',category:'Necklaces',price:1850,tag:'Bestseller',image:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85'},
-{id:2,name:'Everyday Hoops',category:'Earrings',price:1200,tag:'Everyday',image:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85'},
-{id:3,name:'Sculpted Gold Bracelet',category:'Bracelets',price:1650,tag:'New',image:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85'},
-{id:4,name:'Classic Stack Ring',category:'Rings',price:950,tag:'',image:'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=85'},
-{id:5,name:'The Layering Set',category:'Sets',price:2800,tag:'Gift idea',image:'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=85'},
-{id:6,name:'Pearl Drop Earrings',category:'Earrings',price:1450,tag:'',image:'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=800&q=85'},
-{id:7,name:'Delicate Chain',category:'Necklaces',price:1350,tag:'',image:'https://images.unsplash.com/photo-1611652022419-a9419f0a9f4e?auto=format&fit=crop&w=800&q=85'},
-{id:8,name:'Modern Signet Ring',category:'Rings',price:1100,tag:'New',image:'https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=800&q=85'}
-];
-let activeFilter='All',cart=[];
-const money=n=>'KSh '+n.toLocaleString('en-KE');
-function renderProducts(){const q=document.getElementById('search').value.trim().toLowerCase();const shown=products.filter(p=>(activeFilter==='All'||p.category===activeFilter)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));document.getElementById('products').innerHTML=shown.length?shown.map(p=>`<article class="product"><div class="product-photo"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="quick-add" onclick="addToCart(${p.id})">Add to bag +</button></div><div class="product-info"><h3>${p.name}</h3><p>${p.category}</p><p class="price">${money(p.price)}</p></div></article>`).join(''):'<div class="empty">No pieces found. Try another search or category.</div>';}
-function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});renderCart();showToast('Added to your bag');}
-function renderCart(){const count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+x.qty*products.find(p=>p.id===x.id).price,0);document.getElementById('cartCount').textContent=count;document.getElementById('cartTotal').textContent=money(total);document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-row"><img src="${p.image}" alt=""><div><strong>${p.name}</strong><small>${money(p.price)} × ${x.qty}</small></div><button class="remove" onclick="removeItem(${p.id})">Remove</button></div>`}).join(''):'<p style="color:var(--muted);font-size:13px">Your bag is empty. Find something you love.</p>';}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);renderCart();}
-function toggleCart(open){document.getElementById('overlay').classList.toggle('open',open);document.getElementById('cartPanel').classList.toggle('open',open);}
-let toastTimer;function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200);}
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderProducts();});
-document.querySelectorAll('[data-category-link]').forEach(a=>a.addEventListener('click',()=>{activeFilter=a.dataset.categoryLink;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===activeFilter));renderProducts();}));
-document.getElementById('search').addEventListener('input',renderProducts);
-document.getElementById('openCart').onclick=()=>toggleCart(true);document.getElementById('closeCart').onclick=()=>toggleCart(false);document.getElementById('overlay').onclick=()=>toggleCart(false);
-document.getElementById('checkout').onclick=()=>showToast(cart.length?'Next we will connect WhatsApp or M-Pesa checkout.':'Your bag is empty.');
-document.getElementById('newsletterForm').addEventListener('submit',e=>{e.preventDefault();showToast('Thanks for your interest! Newsletter signup will be connected soon.');e.target.reset();});
-document.getElementById('menuToggle').onclick=()=>document.getElementById('navLinks').classList.toggle('open');document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
-document.getElementById('year').textContent=new Date().getFullYear();renderProducts();renderCart();
-</script>
-</body></html>
+
+<footer class="footer">
+
+<div class="footer-inner">
+
+<div>
+<a class="logo" href="#home">TRACKOM <span>JEWELRY</span></a>
+<p>Everyday elegance. Thoughtfully selected jewellery for every version of you.</p>
+</div>
+
+<div>
+<h4>Explore</h4>
+<a href="#shop">Shop all</a>
+<a href="#categories">Collections</a>
+<a href="#story">Our story</a>
+</div>
+
+<div>
+<h4>Customer care</h4>
+<a href="#contact">Contact us</a>
+<a href="#contact">Delivery information</a>
+<a href="#contact">Returns & exchanges</a>
+</div>
+
+</div>
+
+<div class="copyright">
+© <span id="year"></span> Trackom Jewelry. All rights reserved. Product images and prices shown are demonstration content.
+</div>
+
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-panel" id="cartPanel" aria-label="Shopping bag">
+
+<div class="cart-head">
+<h2>Your bag</h2>
+<button class="close" id="closeCart" aria-label="Close cart">×</button>
+</div>
+
+<div class="cart-items" id="cartItems"></div>
+
+<div class="cart-bottom">
+<div class="cart-total">
+<span>Subtotal</span>
+<span id="cartTotal">KSh 0</span>
+</div>
+
+<button class="button" id="checkout">Continue to order</button>
+
+<div class="notice">
+This is a demonstration storefront. Checkout and M-Pesa payments are not connected yet. We'll connect your preferred ordering method once your business details are ready.
+</div>
+
+</div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
