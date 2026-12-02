@@ -8,6 +8,23 @@ const db = window.supabase.createClient(
     SUPABASE_PUBLISHABLE_KEY
 );
 
+// TEST SUPABASE CONNECTION
+
+async function testSupabaseConnection() {
+    const { data, error } = await db
+        .from("categories")
+        .select("name");
+
+    if (error) {
+        console.error("Supabase connection failed:", error.message);
+    } else {
+        console.log("Supabase connected successfully!");
+        console.log("Trackom categories:", data);
+    }
+}
+
+testSupabaseConnection();
+
 const products=[
 {id:1,name:'Golden Hour Necklace',category:'Necklaces',price:1850,tag:'Bestseller',image:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85'},
 {id:2,name:'Everyday Hoops',category:'Earrings',price:1200,tag:'Everyday',image:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85'},
