@@ -3,7 +3,7 @@ const SUPABASE_URL = "https://xkmrtubtcvmjqitxcdsp.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xCeQTESabYfT0qxKGkVfbQ_Cao6d97k";
 
 // Trackom Jewelry WhatsApp checkout number
-const WHATSAPP_NUMBER = "254707410350";
+const WHATSAPP_NUMBER = "254703650321";
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
