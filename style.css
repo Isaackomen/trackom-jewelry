@@ -1,57 +1,736 @@
 
-</style>
-</head>
-<body>
-<div class="announcement">A little something beautiful, delivered to you · Shop the collection</div>
-<header class="header"><nav class="nav">
-<a class="logo" href="#home">TRACKOM <span>JEWELRY</span></a>
-<button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-<div class="navlinks" id="navLinks"><a href="#home">Home</a><a href="#shop">Shop all</a><a href="#categories">Collections</a><a href="#story">Our story</a><a href="#contact">Contact</a></div>
-<div class="nav-actions"><button class="account" onclick="showToast('Customer accounts will be added in a later version.')">Account</button><button id="openCart">Bag <span class="cart-count" id="cartCount">0</span></button></div>
-</nav></header>
-<main id="home">
-<section class="hero"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow">The Trackom collection</div><h1>Little details.<br>Lasting impressions.</h1><p>Jewellery to make every day feel a little more special. Discover carefully selected pieces for your own style and every occasion.</p><a class="button" href="#shop">Explore the collection&nbsp; →</a></div><div class="hero-image" role="img" aria-label="Elegant jewellery collection"></div></div></section>
-<div class="trust"><div><strong>Curated collections</strong>Pieces selected with care</div><div><strong>Kenya-wide delivery</strong>Delivery options at checkout</div><div><strong>Here to help</strong>Personal customer support</div></div>
-<section class="section" id="categories"><div class="section-head"><div class="eyebrow">Find your favourite</div><h2>Shop by category</h2><p>Beautiful finishing touches, whatever your style.</p></div><div class="categories">
-<a class="category" href="#shop" data-category-link="Necklaces"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Necklaces"><span>Necklaces</span></a>
-<a class="category" href="#shop" data-category-link="Earrings"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" alt="Earrings"><span>Earrings</span></a>
-<a class="category" href="#shop" data-category-link="Bracelets"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" alt="Bracelets"><span>Bracelets</span></a>
-<a class="category" href="#shop" data-category-link="Rings"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" alt="Rings"><span>Rings</span></a>
-<a class="category" href="#shop" data-category-link="Sets"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=600&q=80" alt="Jewellery sets"><span>Jewellery sets</span></a>
-</div></section>
-<section class="section" id="shop" style="padding-top:25px"><div class="section-head"><div class="eyebrow">Made to be worn</div><h2>Explore our pieces</h2><p>A first look at the Trackom edit. Product examples can be replaced with your actual stock.</p></div>
-<div class="shop-toolbar"><div class="filters" id="filters"><button class="filter active" data-filter="All">All pieces</button><button class="filter" data-filter="Necklaces">Necklaces</button><button class="filter" data-filter="Earrings">Earrings</button><button class="filter" data-filter="Bracelets">Bracelets</button><button class="filter" data-filter="Rings">Rings</button><button class="filter" data-filter="Sets">Sets</button></div><input class="search" id="search" type="search" placeholder="Search jewellery..." aria-label="Search jewellery"></div>
-<div class="products" id="products"></div></section>
-<section class="story" id="story"><div class="story-inner"><div class="story-image" role="img" aria-label="Jewellery detail"></div><div class="story-copy"><div class="eyebrow">A little about us</div><h2>Everyday elegance, thoughtfully chosen.</h2><p>Trackom Jewelry brings together a mix of beautiful pieces selected to complement your personal style. From simple everyday favourites to statement accessories, find the details that feel like you.</p><p>We believe great style is personal. That's why our collection is made to give you options, inspiration and a little extra confidence.</p><a class="button" href="#shop">Discover Trackom</a></div></div></section>
-<section class="newsletter" id="contact"><div class="eyebrow">Stay in the loop</div><h2>A little note from Trackom</h2><p>Get updates on new arrivals, restocks and special offers.</p><form id="newsletterForm"><input type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit">Sign me up</button></form></section>
-</main>
-<footer class="footer"><div class="footer-inner"><div><a class="logo" href="#home">TRACKOM <span>JEWELRY</span></a><p>Everyday elegance. Thoughtfully selected jewellery for every version of you.</p></div><div><h4>Explore</h4><a href="#shop">Shop all</a><a href="#categories">Collections</a><a href="#story">Our story</a></div><div><h4>Customer care</h4><a href="#contact">Contact us</a><a href="#contact">Delivery information</a><a href="#contact">Returns & exchanges</a></div></div><div class="copyright">© <span id="year"></span> Trackom Jewelry. All rights reserved. Product images and prices shown are demonstration content.</div></footer>
-<div class="overlay" id="overlay"></div><aside class="cart-panel" id="cartPanel" aria-label="Shopping bag"><div class="cart-head"><h2>Your bag</h2><button class="close" id="closeCart" aria-label="Close cart">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="cart-total"><span>Subtotal</span><span id="cartTotal">KSh 0</span></div><button class="button" id="checkout">Continue to order</button><div class="notice">This is a demonstration storefront. Checkout and M-Pesa payments are not connected yet. We'll connect your preferred ordering method once your business details are ready.</div></div></aside><div class="toast" id="toast"></div>
-<script>
-const products=[
-{id:1,name:'Golden Hour Necklace',category:'Necklaces',price:1850,tag:'Bestseller',image:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85'},
-{id:2,name:'Everyday Hoops',category:'Earrings',price:1200,tag:'Everyday',image:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85'},
-{id:3,name:'Sculpted Gold Bracelet',category:'Bracelets',price:1650,tag:'New',image:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85'},
-{id:4,name:'Classic Stack Ring',category:'Rings',price:950,tag:'',image:'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=85'},
-{id:5,name:'The Layering Set',category:'Sets',price:2800,tag:'Gift idea',image:'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=85'},
-{id:6,name:'Pearl Drop Earrings',category:'Earrings',price:1450,tag:'',image:'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=800&q=85'},
-{id:7,name:'Delicate Chain',category:'Necklaces',price:1350,tag:'',image:'https://images.unsplash.com/photo-1611652022419-a9419f0a9f4e?auto=format&fit=crop&w=800&q=85'},
-{id:8,name:'Modern Signet Ring',category:'Rings',price:1100,tag:'New',image:'https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=800&q=85'}
-];
-let activeFilter='All',cart=[];
-const money=n=>'KSh '+n.toLocaleString('en-KE');
-function renderProducts(){const q=document.getElementById('search').value.trim().toLowerCase();const shown=products.filter(p=>(activeFilter==='All'||p.category===activeFilter)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));document.getElementById('products').innerHTML=shown.length?shown.map(p=>`<article class="product"><div class="product-photo"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="quick-add" onclick="addToCart(${p.id})">Add to bag +</button></div><div class="product-info"><h3>${p.name}</h3><p>${p.category}</p><p class="price">${money(p.price)}</p></div></article>`).join(''):'<div class="empty">No pieces found. Try another search or category.</div>';}
-function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});renderCart();showToast('Added to your bag');}
-function renderCart(){const count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+x.qty*products.find(p=>p.id===x.id).price,0);document.getElementById('cartCount').textContent=count;document.getElementById('cartTotal').textContent=money(total);document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-row"><img src="${p.image}" alt=""><div><strong>${p.name}</strong><small>${money(p.price)} × ${x.qty}</small></div><button class="remove" onclick="removeItem(${p.id})">Remove</button></div>`}).join(''):'<p style="color:var(--muted);font-size:13px">Your bag is empty. Find something you love.</p>';}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);renderCart();}
-function toggleCart(open){document.getElementById('overlay').classList.toggle('open',open);document.getElementById('cartPanel').classList.toggle('open',open);}
-let toastTimer;function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200);}
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderProducts();});
-document.querySelectorAll('[data-category-link]').forEach(a=>a.addEventListener('click',()=>{activeFilter=a.dataset.categoryLink;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===activeFilter));renderProducts();}));
-document.getElementById('search').addEventListener('input',renderProducts);
-document.getElementById('openCart').onclick=()=>toggleCart(true);document.getElementById('closeCart').onclick=()=>toggleCart(false);document.getElementById('overlay').onclick=()=>toggleCart(false);
-document.getElementById('checkout').onclick=()=>showToast(cart.length?'Next we will connect WhatsApp or M-Pesa checkout.':'Your bag is empty.');
-document.getElementById('newsletterForm').addEventListener('submit',e=>{e.preventDefault();showToast('Thanks for your interest! Newsletter signup will be connected soon.');e.target.reset();});
-document.getElementById('menuToggle').onclick=()=>document.getElementById('navLinks').classList.toggle('open');document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
-document.getElementById('year').textContent=new Date().getFullYear();renderProducts();renderCart();
-</script>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+  --cream: #f8f5ef;
+  --white: #fff;
+  --gold: #b18a52;
+  --dark: #29251f;
+  --muted: #817b72;
+  --border: #e9e2d7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+button, input {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.announcement {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 9px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav {
+  max-width: 1250px;
+  margin: auto;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.navlinks a {
+  font-size: 13px;
+}
+
+.navlinks a:hover,
+.footer a:hover {
+  color: var(--gold);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-actions button {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 10px 15px;
+  font-size: 12px;
+}
+
+.cart-count {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 25px;
+}
+
+.hero {
+  background: var(--cream);
+  padding: 65px 30px;
+}
+
+.hero-inner {
+  max-width: 1250px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.hero-copy {
+  padding: 30px 0;
+}
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.12;
+  font-weight: 500;
+  margin-bottom: 22px;
+}
+
+.hero-copy p {
+  color: var(--muted);
+  max-width: 470px;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--dark);
+  color: white;
+  padding: 14px 25px;
+  border: 0;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.button:hover {
+  background: var(--gold);
+}
+
+.hero-image {
+  min-height: 450px;
+  background:
+    url('https://images.unsplash.com/photo-1611652022419-a9419f0a9f4e?auto=format&fit=crop&w=1100&q=85')
+    center/cover;
+}
+
+.trust {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1150px;
+  margin: auto;
+  padding: 28px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.trust div {
+  padding: 10px;
+}
+
+.trust strong {
+  display: block;
+  color: var(--dark);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.section {
+  max-width: 1250px;
+  margin: auto;
+  padding: 85px 30px;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-head h2,
+.story-copy h2,
+.newsletter h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.section-head p,
+.story-copy p,
+.newsletter p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+.category {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.category img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+.category:hover img {
+  transform: scale(1.06);
+}
+
+.category span {
+  display: block;
+  padding: 14px 5px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.filter {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 9px 15px;
+  font-size: 12px;
+}
+
+.filter.active,
+.filter:hover {
+  background: var(--dark);
+  color: white;
+  border-color: var(--dark);
+}
+
+.search {
+  padding: 11px 15px;
+  border: 1px solid var(--border);
+  outline: none;
+  min-width: 220px;
+}
+
+.search:focus {
+  border-color: var(--gold);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.product {
+  min-width: 0;
+}
+
+.product-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.product-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+.product:hover .product-photo img {
+  transform: scale(1.04);
+}
+
+.tag {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  background: white;
+  padding: 5px 10px;
+  font-size: 10px;
+}
+
+.quick-add {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  padding: 12px;
+  background: white;
+  border: 0;
+  font-size: 12px;
+  opacity: 0;
+  transition: .2s;
+}
+
+.product:hover .quick-add,
+.quick-add:focus {
+  opacity: 1;
+}
+
+.product-info {
+  padding: 15px 2px;
+}
+
+.product-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.product-info p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.product-info .price {
+  color: var(--dark);
+  font-weight: 700;
+  margin-top: 7px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+}
+
+.story {
+  background: var(--cream);
+  padding: 75px 30px;
+}
+
+.story-inner {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.story-image {
+  min-height: 420px;
+  background:
+    url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=85')
+    center/cover;
+}
+
+.story-copy h2 {
+  margin-bottom: 20px;
+}
+
+.story-copy p {
+  margin-bottom: 17px;
+}
+
+.story-copy .button {
+  margin-top: 12px;
+}
+
+.newsletter {
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.newsletter form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  max-width: 500px;
+  margin: 25px auto 0;
+}
+
+.newsletter input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--border);
+}
+
+.newsletter button {
+  padding: 13px 20px;
+  background: var(--dark);
+  color: white;
+  border: 0;
+}
+
+.footer {
+  background: var(--dark);
+  color: white;
+  padding: 55px 30px 20px;
+}
+
+.footer-inner {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 50px;
+}
+
+.footer-inner p {
+  color: #c1b9ae;
+  font-size: 13px;
+  margin-top: 15px;
+  max-width: 320px;
+}
+
+.footer h4 {
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.footer-inner > div > a:not(.logo) {
+  display: block;
+  font-size: 12px;
+  color: #c1b9ae;
+  margin: 9px 0;
+}
+
+.copyright {
+  max-width: 1150px;
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #514b42;
+  text-align: center;
+  color: #c1b9ae;
+  font-size: 11px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  opacity: 0;
+  visibility: hidden;
+  z-index: 90;
+  transition: .3s;
+}
+
+.overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cart-panel {
+  position: fixed;
+  right: -450px;
+  top: 0;
+  width: min(420px, 100%);
+  height: 100vh;
+  background: white;
+  z-index: 100;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  transition: .3s;
+}
+
+.cart-panel.open {
+  right: 0;
+}
+
+.cart-head,
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-head h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.close {
+  background: none;
+  border: 0;
+  font-size: 30px;
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px 0;
+}
+
+.cart-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-row img {
+  width: 60px;
+  height: 65px;
+  object-fit: cover;
+}
+
+.cart-row small {
+  display: block;
+  color: var(--muted);
+}
+
+.remove {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  color: #a34e4e;
+  font-size: 11px;
+}
+
+.cart-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.cart-total {
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.cart-bottom .button {
+  width: 100%;
+  text-align: center;
+}
+
+.notice {
+  margin-top: 15px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--dark);
+  color: white;
+  padding: 13px 22px;
+  font-size: 13px;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+@media (max-width: 850px) {
+  .nav {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navlinks {
+    display: none;
+    order: 4;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 0;
+  }
+
+  .navlinks.open {
+    display: flex;
+  }
+
+  .hero-inner,
+  .story-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    min-height: 350px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quick-add {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .nav-actions button {
+    padding: 8px;
+  }
+
+  .hero {
+    padding: 35px 20px;
+  }
+
+  .hero-image {
+    min-height: 280px;
+  }
+
+  .section {
+    padding: 55px 18px;
+  }
+
+  .section-head h2,
+  .story-copy h2,
+  .newsletter h2 {
+    font-size: 30px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .category img {
+    height: 190px;
+  }
+
+  .products {
+    gap: 15px;
+  }
+
+  .shop-toolbar {
+    align-items: stretch;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .trust {
+    grid-template-columns: 1fr;
+  }
+
+  .story {
+    padding: 45px 20px;
+  }
+
+  .story-image {
+    min-height: 300px;
+  }
+
+  .newsletter form {
+    flex-direction: column;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
