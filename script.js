@@ -2,6 +2,9 @@
 const SUPABASE_URL = "https://xkmrtubtcvmjqitxcdsp.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xCeQTESabYfT0qxKGkVfbQ_Cao6d97k";
 
+// Trackom Jewelry WhatsApp checkout number
+const WHATSAPP_NUMBER = "254707410350";
+
 const db = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
@@ -108,6 +111,37 @@ function renderProducts() {
         : '<div class="empty">No pieces found. Try another search or category.</div>';
 }
 
+// CART TOTALS AND PROMOTIONS
+
+function getCartSummary() {
+    let subtotal = 0;
+    let ringQuantity = 0;
+
+    cart.forEach(item => {
+        const product = products.find(p => p.id === item.id);
+
+        if (!product) return;
+
+        subtotal += product.price * item.qty;
+
+        if (product.category.toLowerCase() === "rings") {
+            ringQuantity += item.qty;
+        }
+    });
+
+    // Every 3 rings cost KSh 1,000 instead of KSh 1,200.
+    const ringDiscount = Math.floor(ringQuantity / 3) * 200;
+
+    const total = subtotal - ringDiscount;
+
+    return {
+        subtotal,
+        ringQuantity,
+        ringDiscount,
+        total
+    };
+}
+
 // SHOPPING CART
 
 function addToCart(id) {
@@ -125,14 +159,10 @@ function addToCart(id) {
 
 function renderCart() {
     const count = cart.reduce((s, x) => s + x.qty, 0);
-
-    const total = cart.reduce((s, x) => {
-        const product = products.find(p => p.id === x.id);
-        return s + (product ? x.qty * product.price : 0);
-    }, 0);
+    const summary = getCartSummary();
 
     document.getElementById("cartCount").textContent = count;
-    document.getElementById("cartTotal").textContent = money(total);
+    document.getElementById("cartTotal").textContent = money(summary.total);
 
     document.getElementById("cartItems").innerHTML = cart.length
         ? cart.map(x => {
@@ -152,7 +182,12 @@ function renderCart() {
                     </button>
                 </div>
             `;
-        }).join("")
+        }).join("") +
+        (summary.ringDiscount > 0
+            ? `<p style="font-size:13px;color:green;padding:8px 0;">
+                Three-ring promotion applied: You save ${money(summary.ringDiscount)}.
+               </p>`
+            : "")
         : '<p style="color:var(--muted);font-size:13px">Your bag is empty. Find something you love.</p>';
 }
 
@@ -184,6 +219,46 @@ function showToast(msg) {
         () => t.classList.remove("show"),
         2200
     );
+}
+
+// WHATSAPP CHECKOUT
+
+function checkoutWithWhatsApp() {
+    if (cart.length === 0) {
+        showToast("Your bag is empty.");
+        return;
+    }
+
+    const summary = getCartSummary();
+
+    let message = "Hello Trackom Jewelry! I would like to place an order.\n\n";
+    message += "*MY ORDER*\n";
+
+    cart.forEach(item => {
+        const product = products.find(p => p.id === item.id);
+
+        if (!product) return;
+
+        message += `\n${product.name}`;
+        message += `\nQuantity: ${item.qty}`;
+        message += `\nUnit price: ${money(product.price)}`;
+        message += `\nLine total: ${money(product.price * item.qty)}\n`;
+    });
+
+    message += "\n--------------------------\n";
+    message += `Subtotal: ${money(summary.subtotal)}\n`;
+
+    if (summary.ringDiscount > 0) {
+        message += `Three-ring promotion discount: -${money(summary.ringDiscount)}\n`;
+    }
+
+    message += `*TOTAL: ${money(summary.total)}*\n`;
+    message += "\nPlease confirm product availability and advise me on delivery or collection arrangements.";
+
+    const whatsappURL =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
 }
 
 // CATEGORY FILTERS
@@ -227,14 +302,9 @@ document.getElementById("openCart").onclick = () => toggleCart(true);
 document.getElementById("closeCart").onclick = () => toggleCart(false);
 document.getElementById("overlay").onclick = () => toggleCart(false);
 
-// CHECKOUT PLACEHOLDER
+// WHATSAPP CHECKOUT BUTTON
 
-document.getElementById("checkout").onclick = () =>
-    showToast(
-        cart.length
-            ? "Next we will connect WhatsApp or M-Pesa checkout."
-            : "Your bag is empty."
-    );
+document.getElementById("checkout").onclick = checkoutWithWhatsApp;
 
 // NEWSLETTER PLACEHOLDER
 
